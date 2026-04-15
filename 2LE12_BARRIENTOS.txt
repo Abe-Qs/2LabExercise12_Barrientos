@@ -1,0 +1,34 @@
+while True:
+    
+    try:
+        file = open("message.txt", "x")
+        print("File successfully created.")
+        file.close()
+    except FileExistsError:
+        print("File already exists.")
+    except FileNotFoundError:
+        print("File not found.")
+
+    print("\nWelcome to Messaging App", "\n1. Send Message", "\n2. View Message", "\n3. Exit")
+
+    userOperation = input("\nEnter Choice: ")
+    
+    def sendMessage():
+        with open("message.txt", "a") as file:
+            file.write(input("\nEnter your message: \n" + "\n"))
+            print("\nMessage sent!")
+    
+    def viewMessage():
+        with open("message.txt", "r") as file:
+            content = file.read()
+            print("\n--- Message ---\n", content)
+    
+    if userOperation == "1":
+        sendMessage()
+    elif userOperation == "2":
+        viewMessage()
+    elif userOperation == "3":
+        break
+    else:
+        print("Operation not found, try again.")
+        continue
